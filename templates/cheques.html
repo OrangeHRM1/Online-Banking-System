@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Cheque Book Requests{% endblock %}
+{% block content %}<h1>Cheque Book Requests</h1><div class="form-panel">
+<h2>New Request</h2><form method="post"><label>Account</label><select name="account_id" required>{% for a in accounts %}<option value="{{ a.id }}">{{ a.account_number }}</option>{% endfor %}</select>
+<label>Request details</label><textarea name="details" required placeholder="Enter cheque book request details"></textarea><button>Submit Request</button></form></div>
+<section class="panel table-wrap"><h2>My Requests</h2><table><tr><th>Request ID</th><th>Account</th><th>Details</th><th>Status</th><th>Date</th></tr>
+{% for r in requests_list %}<tr><td>{{ r.id }}</td><td>{{ r.account_id }}</td><td>{{ r.details }}</td><td>{{ r.status }}</td><td>{{ r.created_at }}</td></tr>{% else %}<tr><td colspan="5">No requests yet.</td></tr>{% endfor %}</table></section>{% endblock %}

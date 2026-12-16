@@ -1,0 +1,17 @@
+{% extends "base.html" %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="page-heading"><div><h1>Dashboard</h1><p>Hello, {{ current_user.get('full_name') }} · {{ current_user.get('role')|title }}</p></div></div>
+<div class="grid">
+  <section class="panel"><h3>Account Management</h3><p>View account information and balances.</p><a class="button secondary" href="{{ url_for('account') }}">View Accounts</a></section>
+  {% if current_user.get('role') == 'customer' %}
+  <section class="panel"><h3>Fund Transfer</h3><p>Transfer funds to another eligible account.</p><a class="button" href="{{ url_for('transfer') }}">Make Transfer</a></section>
+  <section class="panel"><h3>Cheque Book Requests</h3><p>Submit a request and track its status.</p><a class="button secondary" href="{{ url_for('cheques') }}">Manage Requests</a></section>
+  {% endif %}
+  <section class="panel"><h3>Transaction History</h3><p>Review saved transaction records.</p><a class="button secondary" href="{{ url_for('history') }}">View History</a></section>
+</div>
+{% if accounts %}
+<section class="panel"><h2>{% if current_user.get('role') == 'customer' %}My Accounts{% else %}Recent Accounts{% endif %}</h2>
+<div class="table-wrap"><table><tr><th>Account Number</th>{% if current_user.get('role') != 'customer' %}<th>Customer</th>{% endif %}<th>Type</th><th>Balance</th><th>Status</th></tr>
+{% for a in accounts %}<tr><td>{{ a.account_number }}</td>{% if current_user.get('role') != 'customer' %}<td>{{ a.full_name }}</td>{% endif %}<td>{{ a.account_type }}</td><td>{{ "%.2f"|format(a.balance) }}</td><td>{{ a.status|title }}</td></tr>{% endfor %}
+</table></div></section>{% endif %}
+{% endblock %}

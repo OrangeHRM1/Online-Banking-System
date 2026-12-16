@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block title %}Reports{% endblock %}
+{% block content %}<h1>Reports and Records</h1><p>Basic system summary for bank staff and management.</p>
+<div class="grid">
+<div class="stat"><span>Total customers</span><strong>{{ customer_count }}</strong></div>
+<div class="stat"><span>Completed transactions</span><strong>{{ totals.transaction_count }}</strong></div>
+<div class="stat"><span>Total transferred</span><strong>{{ "%.2f"|format(totals.total_transferred) }}</strong></div>
+<div class="stat"><span>Pending cheque requests</span><strong>{{ pending }}</strong></div>
+</div>{% endblock %}

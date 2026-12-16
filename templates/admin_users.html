@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}User Roles{% endblock %}
+{% block content %}<h1>User and Role Management</h1><section class="panel table-wrap"><table>
+<tr><th>Name</th><th>Username</th><th>Current role</th><th>Change role</th></tr>
+{% for u in users %}<tr><td>{{ u.full_name }}</td><td>{{ u.username }}</td><td>{{ u.role }}</td><td>
+{% if u.id != current_user.get('user_id') %}<form class="inline-form" method="post"><input type="hidden" name="user_id" value="{{ u.id }}"><select name="role">{% for role in ['customer','employee','admin','management'] %}<option value="{{ role }}" {% if role == u.role %}selected{% endif %}>{{ role|title }}</option>{% endfor %}</select><button class="small">Update</button></form>{% else %}Current account{% endif %}</td></tr>{% endfor %}
+</table></section>{% endblock %}

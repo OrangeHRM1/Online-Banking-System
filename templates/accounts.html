@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}Accounts{% endblock %}
+{% block content %}<h1>Account Management</h1><section class="panel table-wrap"><table>
+<tr><th>Account Number</th>{% if current_user.get('role') != 'customer' %}<th>Customer</th>{% endif %}<th>Type</th><th>Balance</th><th>Status</th></tr>
+{% for a in accounts %}<tr><td>{{ a.account_number }}</td>{% if current_user.get('role') != 'customer' %}<td>{{ a.full_name }}</td>{% endif %}<td>{{ a.account_type }}</td><td>{{ "%.2f"|format(a.balance) }}</td><td>{{ a.status|title }}</td></tr>{% else %}<tr><td colspan="5">No accounts found.</td></tr>{% endfor %}
+</table></section>{% endblock %}

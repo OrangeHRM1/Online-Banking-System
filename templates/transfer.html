@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block title %}Fund Transfer{% endblock %}
+{% block content %}<div class="form-panel"><h1>Fund Transfer</h1><p>Transfer money between eligible accounts in this demo system.</p>
+<form method="post">
+<label>Source account</label><select name="source_account_id" required>{% for a in accounts %}<option value="{{ a.id }}">{{ a.account_number }} · Balance: {{ "%.2f"|format(a.balance) }}</option>{% endfor %}</select>
+<label>Destination account number</label><input name="destination_number" placeholder="e.g. 1000000002" required>
+<label>Amount</label><input type="number" name="amount" min="0.01" step="0.01" required>
+<button>Confirm Transfer</button></form></div>{% endblock %}

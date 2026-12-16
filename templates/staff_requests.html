@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block title %}Service Requests{% endblock %}
+{% block content %}<h1>Service Requests</h1><section class="panel table-wrap"><table>
+<tr><th>ID</th><th>Customer</th><th>Account</th><th>Details</th><th>Status</th><th>Update</th></tr>
+{% for r in requests_list %}<tr><td>{{ r.id }}</td><td>{{ r.full_name }}</td><td>{{ r.account_number }}</td><td>{{ r.details }}</td><td>{{ r.status }}</td><td>
+<form class="inline-form" method="post"><input type="hidden" name="request_id" value="{{ r.id }}"><select name="status"><option>Approved</option><option>Rejected</option><option>Completed</option></select><button class="small">Save</button></form></td></tr>
+{% else %}<tr><td colspan="6">No service requests.</td></tr>{% endfor %}</table></section>{% endblock %}
